@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #F5F1EA;
+  --color-brand-charcoal: #1C1A17;
+  --color-brand-terracotta: #C1633A;
+  --color-brand-sage: #8A9A7E;
+  
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5F1EA;
+    color: #1C1A17;
+  }
+  
+  body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background-color: #F5F1EA;
+    color: #1C1A17;
+    overflow-x: hidden;
+  }
+
+  /* Selection styling */
+  ::selection {
+    background-color: #C1633A;
+    color: #F5F1EA;
+  }
+}
+
+/* Custom noise/grain overlay — uses a repeating radial gradient approximation
+   to avoid SVG data URI encoding issues with CSS minifiers */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(28, 26, 23, 0.015) 2px,
+      rgba(28, 26, 23, 0.015) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 3px,
+      rgba(28, 26, 23, 0.01) 3px,
+      rgba(28, 26, 23, 0.01) 5px
+    );
+  opacity: 1;
+  pointer-events: none;
+  z-index: 9000;
+}
+
+
+
+
+/* Smooth scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F1EA;
+}
+::-webkit-scrollbar-thumb {
+  background: #C1633A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a04f2d;
+}
+
+/* Hide cursor on desktop devices when custom cursor is active */
+@media (min-width: 1024px) {
+  .custom-cursor-active {
+    cursor: none;
+  }
+  .custom-cursor-active a, 
+  .custom-cursor-active button,
+  .custom-cursor-active input,
+  .custom-cursor-active textarea,
+  .custom-cursor-active [role="button"] {
+    cursor: none;
+  }
+}
